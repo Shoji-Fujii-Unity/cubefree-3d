@@ -52,14 +52,14 @@ Chk 'HUD par shown' ((Eval 'document.getElementById("s-par").textContent') -matc
 $act=Eval '__CF.firstAct()' | ConvertFrom-Json
 Chk 'solver has plan' ($act.moves -gt 0) ('par=' + $act.moves + ' first=p' + $act.piece + ' d' + $act.dx + ',' + $act.dz + ' x' + $act.dist)
 
-# --- すべかし（API）と もどす
+# --- 滑り出し（API）と もどす
 $ok=Eval ("__CF.slide(" + $act.piece + "," + $act.dx + "," + $act.dz + "," + $act.dist + ")")
 Pump 420
 Chk 'slide by api' ($ok -eq 'true' -and (St).moves -eq 1) ("ok=" + $ok + " moves=" + (St).moves)
 Chk 'undo works' ((Eval '__CF.undo()') -eq 'true' -and (St).moves -eq 0) ('moves=' + (St).moves)
 Chk 'blocked move refused' ((Eval "__CF.slide(0,0,1,1)") -eq 'false' -or (St).moves -eq 0) ('goldIsH=' + (Eval "String(__CF.G.L.pieces[0].dir==='H')"))
 
-# --- ドラッグで すべかし（ブロック本体をつかんで軸方向へ）
+# --- ドラッグで 滑り出し（ブロック本体をつかんで軸方向へ）
 Eval '__CF.reset()' | Out-Null; Pump 350
 $p1=Eval ("__CF.piecePoint(" + $act.piece + ")") | ConvertFrom-Json
 $p2=Eval ("__CF.axisPoint(" + $act.piece + "," + $act.dx + "," + $act.dz + "," + $act.dist + ")") | ConvertFrom-Json
@@ -67,7 +67,7 @@ DragTo $p1.x $p1.y (($p2.x-$p1.x)*1.4) (($p2.y-$p1.y)*1.4)
 Chk 'drag slides piece' ((St).moves -ge 1) ("moves=" + (St).moves + " delta=" + [math]::Round($p2.x-$p1.x) + "," + [math]::Round($p2.y-$p1.y))
 Shot 't02_drag'
 
-# --- レーンをタップして すべかし（しりのマスが いく マスを おす）
+# --- レーンをタップして 滑り出し（しりのマスが いく マスを おす）
 Eval '__CF.reset()' | Out-Null; Pump 350
 Eval ("__CF.select(" + $act.piece + ")") | Out-Null; Pump 150
 $pi=Eval ("__CF.pieceInfo(" + $act.piece + ")") | ConvertFrom-Json

@@ -215,7 +215,7 @@ ul li::before{content:attr(data-n);position:absolute;left:0;top:.08em;width:1.35
         </div>
         <div class="stats">
           <div class="panel stat"><b id="s-level">1/12</b><span data-i18n="level">レベル</span></div>
-          <div class="panel stat"><b id="s-moves">0</b><span data-i18n="moves">すべかし</span></div>
+          <div class="panel stat"><b id="s-moves">0</b><span data-i18n="moves">滑り出し</span></div>
           <div class="panel stat"><b id="s-par">—</b><span data-i18n="par">めやす</span></div>
           <div class="panel stat"><b id="s-best">—</b><span data-i18n="best">ベスト</span></div>
         </div>
@@ -379,27 +379,27 @@ let lang='auto';
 const I18N={
  ja:{
   tag:'3D すべり出しブロックパズル', start:'はじめる', levels:'ステージえらび', help:'あそびかた', play:'あそぶ',
-  level:'レベル', moves:'すべかし', par:'めやす', best:'ベスト', undo:'もどす', reset:'やりなおす',
+  level:'レベル', moves:'滑り出し', par:'めやす', best:'ベスト', undo:'もどす', reset:'やりなおす',
   hint:'ヒント', pause:'やすむ', mute:'おと', bgm:'BGM', back:'もどる', close:'とじる', title:'タイトルへ',
   resume:'もどる', restart:'さいしょから', pauseTitle:'ひとやすみ', helpTitle:'あそびかた',
   clearTitle:'デラックス！', next:'つぎのステージ', again:'もういちど',
   language:'言語', sound:'サウンド', on:'ON', off:'OFF',
   r1:'きんいろのブロックを出口（ひかるゲート）まですべらせるとステージクリア。',
   r2:'ブロックは自分と同じ向きにしか動かせない。たてのブロックは上下、よこのブロックは左右だけ。',
-  r3:'ブロックをドラッグ、または移動先のレールのマスをタップ。すべらせる距離はどこでも 1すべかし。',
+  r3:'ブロックをドラッグ、または移動先のレールのマスをタップ。すべらせる距離はどこでも 1滑り出し。',
   r4:'矢印パッドや矢印キーは えらんだブロックを1マス うごかす。その向きに動かせないときは、動けるブロックをちかいところからえらぶ。Tab で切りかえ。',
   r5:'ほかのブロックと重なっては動かせない。うごかしたい妨害ブロックを先によけるのがコツ。',
-  r6:'何テにゅうで出られたかが成績。めやす（パー）以下なら★★★。もどすは何度でも無料。',
+  r6:'手数で出られたかが成績。めやす（パー）以下なら★★★。もどすは何度でも無料。',
   kMove:'えらんだブロックをすべらす', kPick:'ブロックとりかえ',
   rotT:'横画面にしてください', rotD:'このゲームは横長画面向けです。端末を回転させると見やすくなります。', rotOk:'縦のまま続ける',
   fatal:'3Dライブラリを取得できませんでした。ネット接続を確認して再読み込みしてください。',
-  saveHint:b=>b? `保存データ：${b.unlocked||1}ステージ到達 ／ 累計 ${fmt(b.movesTotal||0)}テすべかし ／ ヒント ${b.hints||0}回`:
+  saveHint:b=>b? `保存データ：${b.unlocked||1}ステージ到達 ／ 累計 ${fmt(b.movesTotal||0)}テ滑り出し ／ ヒント ${b.hints||0}回`:
                 '保存データはこの端末に自動で残ります。',
   selectHint:'★はあなたの記録。ロックは前のステージをクリアすると外れます。',
   ready:'ステージ {n}', go:'でろ！', blocked:'そこへは すべれない', stuck:'みちが みつからない…（やりなおそう）',
-  hintNow:'このブロックを この向きへ', hintNone:'いままちが みつからない…', hintUse:'ヒント {n}回目',
+  hintNow:'このブロックを この向きへ', hintNone:'いま道が みつからない…', hintUse:'ヒント {n}回目',
   pickFirst:'まず ブロックをタップ', goldHint:'きんいろを出口へ', out:'でた！',
-  clear:'出口まで {m}テにゅう', starLabel:'★', movesL:'すべかし', parL:'めやす', bestL:'ベスト',
+  clear:'出口まで {m}手の滑り出し', starLabel:'★', movesL:'滑り出し', parL:'めやす', bestL:'ベスト',
   hintsL:'ヒント', levelL:'ステージ', undoDone:'1テ もどした', resetDone:'はじめから',
   allCleared:'ぜんぶのステージを デラックスした！', newRecord:'新記録！',
   demo:'アトラクト', tapToStart:'タップではじめる', nextStage:'つぎ：{t}', lastStage:'ラストステージ',
